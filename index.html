@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Мой первый сайт</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: #f0f0f0;
+        padding: 50px;
+      }
+
+      h1 {
+        color: #333;
+      }
+
+      .my-photo {
+        width: 300px;
+        border-radius: 20px;
+        margin-top: 30px;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+
+        /* плавное изменение */
+        transition: opacity 0.5s ease;
+        opacity: 1;
+      }
+
+      button {
+        background-color: #ff9900;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 18px;
+        border-radius: 12px;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        transition: 0.3s ease;
+        margin-top: 20px;
+      }
+
+      button:hover {
+        background-color: #ff6600;
+        transform: scale(1.1) rotate(-3deg);
+      }
+
+      a {
+        color: #0066ff;
+        text-decoration: none;
+        font-size: 18px;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Привет, бро!</h1>
+
+    <!-- Параграф, который будем менять -->
+    <p id="myText">Это мой первый сайт, сделанный своими руками 😎</p>
+
+    <!-- Кнопка -->
+    <button onclick="toggleContent()">Нажми меня!</button>
+
+    <!-- Картинка, которая будет меняться -->
+    <img id="myImage" src="foto.jpg" alt="Моё фото" class="my-photo">
+
+    <!-- Ссылка -->
+    <p>
+      <a href="https://www.youtube.com" target="_blank">Перейти на Ютуб</a>
+    </p>
+
+    <!-- Скрипт для переключения текста и картинки с плавной анимацией -->
+    <script>
+      let toggled = false;
+
+      function toggleContent() {
+        const textParagraph = document.getElementById("myText");
+        const image = document.getElementById("myImage");
+
+        // делаем плавное исчезновение картинки
+        image.style.opacity = 0;
+
+        // через 500ms меняем картинку и текст
+        setTimeout(() => {
+          if (!toggled) {
+            textParagraph.textContent = "Ты нажал на кнопку! 😎🔥";
+            image.src = "foto2.jpg";
+            toggled = true;
+          } else {
+            textParagraph.textContent = "Это мой первый сайт, сделанный своими руками 😎";
+            image.src = "foto.jpg";
+            toggled = false;
+          }
+          // плавно показываем картинку
+          image.style.opacity = 1;
+        }, 500);
+      }
+    </script>
+  </body>
+</html>
